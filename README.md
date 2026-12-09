@@ -49,8 +49,8 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 | 02 | Threat Intelligence Research | Complete | [02-threat-intelligence-research](docs/02-threat-intelligence-research.md) |
 | 03 | Threat Actor Profile | Complete | [03-threat-actor-profile](docs/03-threat-actor-profile.md) |
 | 04 | MITRE ATT&CK Mapping | Complete — initial mapping | [04-mitre-attack-mapping](docs/04-mitre-attack-mapping.md) |
-| 05 | Attack Lifecycle Analysis | In progress | [05-attack-lifecycle](docs/05-attack-lifecycle.md) |
-| 06 | Indicators of Compromise | Pending | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
+| 05 | Attack Lifecycle Analysis | Complete | [05-attack-lifecycle](docs/05-attack-lifecycle.md) |
+| 06 | Indicators of Compromise | Next | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
 | 07 | Vulnerability & Exposure Assessment | Pending | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
 | 08 | Risk Assessment | Pending | [08-risk-assessment](docs/08-risk-assessment.md) |
 | 09 | Detection & Mitigation | Pending | [09-detection-mitigation](docs/09-detection-mitigation.md) |
@@ -85,4 +85,4 @@ MITRE ATT&CK mappings are used as references for observed behaviors; technique i
 
 ---
 
-**Project status:** Active — Phases 1–4 documented; Phase 5 underway.
+**Project status:** Active — Phases 1–5 documented; Phase 6 next.
