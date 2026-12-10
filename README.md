@@ -37,8 +37,8 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 | 03 | Threat Actor Profile | Complete | [03-threat-actor-profile](docs/03-threat-actor-profile.md) |
 | 04 | MITRE ATT&CK Mapping | Complete — initial mapping | [04-mitre-attack-mapping](docs/04-mitre-attack-mapping.md) |
 | 05 | Attack Lifecycle Analysis | Complete | [05-attack-lifecycle](docs/05-attack-lifecycle.md) |
-| 06 | Indicators of Compromise | Next | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
-| 07 | Vulnerability & Exposure Assessment | Pending | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
+| 06 | Indicators of Compromise | Complete | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
+| 07 | Vulnerability & Exposure Assessment | In progress | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
 | 08 | Risk Assessment | Pending | [08-risk-assessment](docs/08-risk-assessment.md) |
 | 09 | Detection & Mitigation | Pending | [09-detection-mitigation](docs/09-detection-mitigation.md) |
 | 10 | Final Threat Report | Pending | [10-final-report](docs/10-final-report.md) |
@@ -53,22 +53,43 @@ The infographic traces the cascading supply-chain compromise from the trojanized
 
 <img width="1754" height="897" alt="3CX Attack Lifecycle Infographic" src="https://github.com/user-attachments/assets/89f8ea7f-f2d9-47a6-8334-c890e6795095" />
 
+**Attack stages**
+
+1. **Initial compromise:** A 3CX employee installed a trojanized X_TRADER application. VEILEDSIGNAL was associated with this initial endpoint compromise.
+2. **Corporate access:** Stolen corporate credentials were used for VPN authentication to the 3CX environment, followed by credential harvesting and lateral movement.
+3. **Build compromise:** TAXHAUL and COLDCAT were identified in the Windows build environment; POOLRAT was identified on the macOS build server.
+4. **Downstream distribution:** Trojanized 3CX desktop installers were distributed to customers. SUDDENICON and follow-on payload activity are associated with this downstream stage.
+
+**Malware distinction:** VEILEDSIGNAL was part of the initial X_TRADER compromise, not the customer-facing 3CX installer payload. Do not conflate it with SUDDENICON or ICONICSTEALER.
+
+**Sources:** [MITRE ATT&CK — 3CX Supply Chain Campaign (C0057)](https://attack.mitre.org/campaigns/C0057/), [3CX — Mandiant Security Update](https://www.3cx.com/blog/news/mandiant-security-update2/), [Mandiant / Google Cloud — 3CX Software Supply Chain Compromise](https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise), and [3CX — Mandiant Initial Results](https://www.3cx.com/blog/news/mandiant-initial-results/).
 
 ### MITRE ATT&CK Technique Relationship Map
 
 This infographic presents three selected behavior references: T1657, T1027, and T1102.001. They are independent technique references, not a chronological sequence. T1657 is group-level context and is not presented as a demonstrated step in the 3CX supply-chain sequence.
 
-<img width="1752" height="897" alt="MITRE ATT CK Campaign Technique Map" src="https://github.com/user-attachments/assets/5555aa8e-2ba1-4bca-a877-97955c2fb7cc" />
+<img width="1752" height="897" alt="MITRE ATT&CK Technique Map" src="https://github.com/user-attachments/assets/5555aa8e-2ba1-4bca-a877-97955c2fb7cc" />
 
+| ATT&CK ID | Technique | Tactic | Documented context |
+|---|---|---|---|
+| [T1657](https://attack.mitre.org/techniques/T1657/) | Financial Theft | Impact | AppleJeus activity involving cryptocurrency-related financial theft. This is group-level context, not a demonstrated step in the 3CX supply-chain sequence. |
+| [T1027](https://attack.mitre.org/techniques/T1027/) | Obfuscated Files or Information | Defense Evasion | 3CX reporting describes encrypted or obfuscated payload information associated with components including ICONSTEALER and VEILEDSIGNAL. |
+| [T1102.001](https://attack.mitre.org/techniques/T1102/001/) | Web Service: Dead Drop Resolver | Command and Control | A GitHub repository hosted icon files containing a command-and-control URL. |
 
-**Mapping caveats:** Just because something looks suspicious doesn't automatically mean it's malicious. We need evidence before making that conclusion.
+**Analyst notes**
+
+- The three techniques represent distinct behaviors and are **not necessarily consecutive steps** in one attack chain.
+- Encryption alone does not prove that every encrypted artifact is malicious or evasive. Interpret T1027 in the context of the specific reporting.
+- GitHub is a legitimate service that can be abused as a dead-drop resolver. Its use does not automatically make the activity malicious; analysts need to investigate what is being accessed and why.
+- Technique inclusion does not imply that every behavior occurred in every AppleJeus operation.
+
+**Sources:** [MITRE ATT&CK — AppleJeus (G1049)](https://attack.mitre.org/groups/G1049/), [MITRE ATT&CK — 3CX Supply Chain Campaign (C0057)](https://attack.mitre.org/campaigns/C0057/), [T1657](https://attack.mitre.org/techniques/T1657/), [T1027](https://attack.mitre.org/techniques/T1027/), and [T1102.001](https://attack.mitre.org/techniques/T1102/001/).
 
 ## Repository Guide
 
 - **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
 - **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
 - **[assets/diagrams/](assets/diagrams/)** — illustrated SVG infographics used on this project overview.
-- **[diagrams/](diagrams/)** — supporting Mermaid diagram source and technical layouts.
 - **[references/](references/)** — source register and supporting intelligence references.
 
 ## Key Intelligence References
@@ -93,4 +114,4 @@ MITRE ATT&CK mappings are used as references for observed behaviors; technique i
 
 ---
 
-**Project status:** Active — Phases 1–5 documented; Phase 6 next.
+**Project status:** Active — Phases 1–6 documented; Phase 7 in progress.
