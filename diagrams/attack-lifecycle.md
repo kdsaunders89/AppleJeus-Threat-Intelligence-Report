@@ -1,29 +1,39 @@
-# Attack Lifecycle Sequence Diagram
+# 3CX Attack Lifecycle Flowchart
 
 **Status:** Complete — Phase 5 of 10.
 
-This sequence diagram summarizes the reported progression of the cascading 3CX supply-chain compromise. It is a high-level reconstruction, not a complete forensic execution sequence.
+This left-to-right, alternating-row flowchart summarizes the reported progression of the cascading 3CX supply-chain compromise. It is a high-level reconstruction, not a complete forensic execution sequence.
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    participant X as X_TRADER
-    participant E as Employee Endpoint
-    participant C as 3CX Corporate Network
-    participant B as Build Servers
-    participant D as 3CX Distribution
-    participant U as Customers
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        S(["START"]) --> A["Trojanized X_TRADER<br/>application"] --> B["Employee endpoint<br/>compromised"] --> C["Corporate credentials<br/>obtained"]
+    end
 
-    X-->>E: Trojanized X_TRADER installed
-    E->>C: Stolen credentials used for VPN access
-    C-->>E: Corporate access established
-    E->>C: Credential theft and lateral movement
-    C->>B: Build environment compromised
-    B-->>B: TAXHAUL and COLDCAT on Windows
-    B-->>B: POOLRAT on macOS
-    B->>D: 3CX installers trojanized
-    D->>U: Compromised installers distributed
-    U-->>U: SUDDENICON and follow-on payload activity
+    subgraph R2[" "]
+        direction RL
+        D["VPN access to 3CX<br/>corporate network"] --> E["Credential harvesting<br/>and lateral movement"] --> F["Build environments<br/>compromised"]
+    end
+
+    subgraph R3[" "]
+        direction LR
+        G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"] --> H["3CX installers<br/>trojanized and distributed"] --> I(["CUSTOMER<br/>EXPOSURE"])
+    end
+
+    C --> D
+    F --> G
+
+    style S fill:#8054e8,color:#fff,stroke:#8054e8
+    style I fill:#8054e8,color:#fff,stroke:#8054e8
+    style A fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style B fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style C fill:#a9df9b,color:#222,stroke:#8acb7b
+    style D fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style E fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style F fill:#a9df9b,color:#222,stroke:#8acb7b
+    style G fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style H fill:#a9df9b,color:#222,stroke:#8acb7b
 ```
 
 ## Stage Notes
