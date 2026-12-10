@@ -1,18 +1,5 @@
-<div align="center">
+<img width="1754" height="897" alt="AppleJeus_ 3CX Supply Chain Attack" src="https://github.com/user-attachments/assets/250874c3-9dcf-4101-83f3-9536eca545a6" />
 
-<img width="900" src="https://attack.mitre.org/theme/images/mitre_attack_logo.png" alt="MITRE ATT&CK logo"/>
-
-# AppleJeus Threat Intelligence Report
-
-**Adversary Research · MITRE ATT&CK Mapping · Cyber Risk Analysis**
-
-[![Framework](https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-red)](https://attack.mitre.org/)
-[![Focus](https://img.shields.io/badge/Focus-Threat%20Intelligence-blue)](#project-overview)
-[![Status](https://img.shields.io/badge/Project-In%20Progress-orange)](#investigation-progress)
-
-</div>
-
----
 
 ## Project Overview
 
@@ -64,15 +51,17 @@ The investigation uses illustrated, comic-book-style infographics to make comple
 
 The infographic traces the cascading supply-chain compromise from the trojanized X_TRADER application through the employee endpoint, corporate access, build environments, trojanized 3CX installers, and downstream customer exposure.
 
-![Illustrated 3CX Attack Lifecycle](assets/diagrams/3cx-attack-lifecycle.svg)
+<img width="1754" height="897" alt="3CX Attack Lifecycle Infographic" src="https://github.com/user-attachments/assets/89f8ea7f-f2d9-47a6-8334-c890e6795095" />
+
 
 ### MITRE ATT&CK Technique Relationship Map
 
 This infographic presents three selected behavior references: T1657, T1027, and T1102.001. They are independent technique references, not a chronological sequence. T1657 is group-level context and is not presented as a demonstrated step in the 3CX supply-chain sequence.
 
-![Illustrated MITRE ATT&CK Technique Relationship Map](assets/diagrams/mitre-attack-technique-map.svg)
+<img width="1752" height="897" alt="MITRE ATT CK Campaign Technique Map" src="https://github.com/user-attachments/assets/5555aa8e-2ba1-4bca-a877-97955c2fb7cc" />
 
-**Mapping caveats:** Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver. Technique inclusion does not imply that every behavior occurred in every AppleJeus operation.
+
+**Mapping caveats:** Just because something looks suspicious doesn't automatically mean it's malicious. We need evidence before making that conclusion.
 
 ## Repository Guide
 
