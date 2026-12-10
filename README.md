@@ -58,81 +58,28 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 
 ## Visual Investigation Maps
 
-These Mermaid diagrams are embedded directly in the project overview so readers can review the key findings without navigating to separate diagram pages. The editable diagram source files remain in the repository's `diagrams/` directory.
+The investigation uses illustrated, comic-book-style infographics to make complex technical findings easier to follow. Characters and speech bubbles are storytelling devices; dialogue is illustrative and is not presented as a quotation from a real person. The visuals summarize sourced findings and preserve the distinction between documented activity and analyst interpretation.
 
 ### 3CX Attack Lifecycle
 
-The flowchart follows the reported progression of the cascading 3CX supply-chain compromise. It uses alternating rows and right-angle turns to keep the diagram compact.
+The infographic traces the cascading supply-chain compromise from the trojanized X_TRADER application through the employee endpoint, corporate access, build environments, trojanized 3CX installers, and downstream customer exposure.
 
-```mermaid
-flowchart TB
-    subgraph R1[" "]
-        direction LR
-        S(["START"]) --> A["Trojanized X_TRADER<br/>application"] --> B["Employee endpoint<br/>compromised"] --> C["Corporate credentials<br/>obtained"]
-    end
-
-    subgraph R2[" "]
-        direction RL
-        D["VPN access to 3CX<br/>corporate network"] --> E["Credential harvesting<br/>and lateral movement"] --> F["Build environments<br/>compromised"]
-    end
-
-    subgraph R3[" "]
-        direction LR
-        G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"] --> H["3CX installers<br/>trojanized and distributed"] --> I(["CUSTOMER<br/>EXPOSURE"])
-    end
-
-    C --> D
-    F --> G
-
-    style S fill:#8054e8,color:#fff,stroke:#8054e8
-    style I fill:#8054e8,color:#fff,stroke:#8054e8
-    style A fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style B fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style C fill:#a9df9b,color:#222,stroke:#8acb7b
-    style D fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style E fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style F fill:#a9df9b,color:#222,stroke:#8acb7b
-    style G fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style H fill:#a9df9b,color:#222,stroke:#8acb7b
-```
+![Illustrated 3CX Attack Lifecycle](assets/diagrams/3cx-attack-lifecycle.svg)
 
 ### MITRE ATT&CK Technique Relationship Map
 
-The diagram organizes three independent technique references. Dotted connectors indicate association with the selected AppleJeus behavior set, not a chronological sequence or proof that all three behaviors occurred in the 3CX campaign.
+This infographic presents three selected behavior references: T1657, T1027, and T1102.001. They are independent technique references, not a chronological sequence. T1657 is group-level context and is not presented as a demonstrated step in the 3CX supply-chain sequence.
 
-```mermaid
-flowchart TB
-    subgraph R1[" "]
-        direction LR
-        S(["APPLEJEUS<br/>BEHAVIOR REFERENCES"]) --> A["T1657<br/>Financial Theft<br/><br/>Impact"]
-    end
+![Illustrated MITRE ATT&CK Technique Relationship Map](assets/diagrams/mitre-attack-technique-map.svg)
 
-    subgraph R2[" "]
-        direction RL
-        B["T1027<br/>Obfuscated Files<br/>or Information<br/><br/>Defense Evasion"]
-    end
-
-    subgraph R3[" "]
-        direction LR
-        C["T1102.001<br/>Web Service:<br/>Dead Drop Resolver<br/><br/>Command and Control"]
-    end
-
-    S -.-> B
-    S -.-> C
-
-    style S fill:#8054e8,color:#fff,stroke:#8054e8
-    style A fill:#b9e2f5,color:#222,stroke:#8bbfdc
-    style B fill:#f5d77e,color:#222,stroke:#e5bd55
-    style C fill:#a9df9b,color:#222,stroke:#8acb7b
-```
-
-**Mapping caveats:** T1657 is a group-level behavior in this selected mapping, not a demonstrated step in the 3CX supply-chain sequence. Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver.
+**Mapping caveats:** Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver. Technique inclusion does not imply that every behavior occurred in every AppleJeus operation.
 
 ## Repository Guide
 
 - **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
 - **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
-- **[diagrams/](diagrams/)** — editable Mermaid source for the visual investigation maps.
+- **[assets/diagrams/](assets/diagrams/)** — illustrated SVG infographics used on this project overview.
+- **[diagrams/](diagrams/)** — supporting Mermaid diagram source and technical layouts.
 - **[references/](references/)** — source register and supporting intelligence references.
 
 ## Key Intelligence References
