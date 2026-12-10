@@ -85,13 +85,6 @@ This infographic presents three selected behavior references: T1657, T1027, and 
 
 **Sources:** [MITRE ATT&CK — AppleJeus (G1049)](https://attack.mitre.org/groups/G1049/), [MITRE ATT&CK — 3CX Supply Chain Campaign (C0057)](https://attack.mitre.org/campaigns/C0057/), [T1657](https://attack.mitre.org/techniques/T1657/), [T1027](https://attack.mitre.org/techniques/T1027/), and [T1102.001](https://attack.mitre.org/techniques/T1102/001/).
 
-## Repository Guide
-
-- **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
-- **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
-- **[assets/diagrams/](assets/diagrams/)** — illustrated SVG infographics used on this project overview.
-- **[references/](references/)** — source register and supporting intelligence references.
-
 ## Key Intelligence References
 
 - [MITRE ATT&CK — AppleJeus (G1049)](https://attack.mitre.org/groups/G1049/)
@@ -100,6 +93,13 @@ This infographic presents three selected behavior references: T1657, T1027, and 
 - [CISA](https://www.cisa.gov/)
 - [Federal Bureau of Investigation](https://www.fbi.gov/)
 - [U.S. Department of the Treasury](https://home.treasury.gov/)
+
+## Repository Guide
+
+- **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
+- **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
+- **[assets/diagrams/](assets/diagrams/)** — illustrated SVG infographics used on this project overview.
+- **[references/](references/)** — source register and supporting intelligence references.
 
 ## Research Standards & Disclaimer
 
