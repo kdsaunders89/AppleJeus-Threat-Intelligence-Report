@@ -74,21 +74,19 @@ sequenceDiagram
     participant D as 3CX Distribution
     participant U as Downstream Customers
 
-    X-->>E: Trojanized end-of-life application installed
-    Note over E: VEILEDSIGNAL associated with initial endpoint compromise
+    X-->>E: Trojanized end-of-life X_TRADER installed; VEILEDSIGNAL associated with initial compromise
     E->>C: Stolen corporate credentials used for VPN access
     C-->>E: Corporate environment access established
     E->>C: Credential harvesting and lateral movement
     C->>B: Build environment compromise
-    Note over B: Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT
-    B->>D: Legitimate desktop installers trojanized
-    D->>U: Compromised installers distributed through 3CX channels
-    Note over U: Downstream exposure; SUDDENICON and follow-on payload activity
+    B-->>B: Windows TAXHAUL and COLDCAT; macOS POOLRAT identified
+    B->>D: Legitimate 3CX desktop installers trojanized
+    D->>U: Compromised installers distributed through 3CX channels; downstream SUDDENICON activity
 ```
 
 ### MITRE ATT&CK Technique Sequence
 
-The parallel branches organize three independent technique references. They are not a chronological attack chain, and the map does not imply all three behaviors occurred in the 3CX campaign.
+The parallel interactions organize three independent technique references. They are not a chronological attack chain, and the map does not imply all three behaviors occurred in the 3CX campaign.
 
 ```mermaid
 sequenceDiagram
@@ -104,8 +102,6 @@ sequenceDiagram
     and Command-and-control reference
         R-->>T1102: GitHub-hosted icon files contained a C2 URL
     end
-
-    Note over T1657,T1102: Independent behavior references, not sequential campaign stages
 ```
 
 **Mapping caveats:** T1657 is a group-level behavior in this selected mapping, not a demonstrated step in the 3CX supply-chain sequence. Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver.
