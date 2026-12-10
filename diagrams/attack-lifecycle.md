@@ -1,44 +1,29 @@
-# Attack Lifecycle Diagram
+# Attack Lifecycle Sequence Diagram
 
 **Status:** Complete — Phase 5 of 10.
 
-The diagram summarizes the documented cascading compromise in the 3CX supply-chain campaign. This wide, diagonal layout is designed to use the page more efficiently while preserving the sequence. It is a high-level reconstruction, not a complete forensic execution sequence.
+This sequence diagram shows the documented progression of the cascading 3CX supply-chain compromise. Messages represent reported stages of the campaign; the diagram is a high-level reconstruction, not a complete forensic execution sequence.
 
 ```mermaid
-flowchart LR
-    subgraph Initial["Initial compromise"]
-        direction TB
-        A["Trojanized end-of-life<br/>X_TRADER application"]
-        B["3CX employee personal<br/>computer compromised<br/>VEILEDSIGNAL deployed"]
-        A --> B
-    end
+sequenceDiagram
+    autonumber
+    participant X as X_TRADER Software
+    participant E as 3CX Employee Endpoint
+    participant C as 3CX Corporate Environment
+    participant B as Build Environments
+    participant D as 3CX Distribution
+    participant U as Downstream Customers
 
-    subgraph Access["Corporate access"]
-        direction TB
-        C["Corporate credentials<br/>obtained"]
-        D["VPN access to 3CX<br/>corporate environment"]
-        E["Credential harvesting<br/>and lateral movement"]
-        C --> D --> E
-    end
-
-    subgraph Build["Build environment compromise"]
-        direction TB
-        F["Windows and macOS<br/>build environments<br/>compromised"]
-        G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"]
-        F --> G
-    end
-
-    subgraph Distribution["Downstream distribution"]
-        direction TB
-        H["Legitimate 3CX desktop<br/>installers trojanized"]
-        I["Compromised installers<br/>distributed through<br/>3CX channels"]
-        J["Downstream customer exposure<br/>SUDDENICON and follow-on<br/>payload activity"]
-        H --> I --> J
-    end
-
-    B --> C
-    E --> F
-    G --> H
+    X-->>E: Trojanized end-of-life application installed
+    Note over E: VEILEDSIGNAL associated with initial endpoint compromise
+    E->>C: Stolen corporate credentials used for VPN access
+    C-->>E: Corporate environment access established
+    E->>C: Credential harvesting and lateral movement
+    C->>B: Build environment compromise
+    Note over B: Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT
+    B->>D: Legitimate desktop installers trojanized
+    D->>U: Compromised installers distributed through 3CX channels
+    Note over U: Downstream exposure; SUDDENICON and follow-on payload activity
 ```
 
 ## Stage Notes
