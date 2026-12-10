@@ -5,16 +5,16 @@
 ```mermaid
 sequenceDiagram
     participant R as Threat Intelligence Reporting
-    participant T1657 as T1657 - Financial Theft
-    participant T1027 as T1027 - Obfuscated Files
-    participant T1102 as T1102.001 - Dead Drop Resolver
+    participant A as T1657 Financial Theft
+    participant B as T1027 Obfuscation
+    participant C as T1102.001 Dead Drop Resolver
 
-    par Group-level financial activity
-        R-->>T1657: AppleJeus activity involving cryptocurrency-related financial theft
+    par Group level financial activity
+        R-->>A: AppleJeus cryptocurrency related theft
     and Payload obfuscation context
-        R-->>T1027: Encrypted or obfuscated payload information reported
-    and Command-and-control reference
-        R-->>T1102: GitHub-hosted icon files contained a C2 URL
+        R-->>B: Encrypted or obfuscated payloads reported
+    and Command and control reference
+        R-->>C: GitHub icon files contained a C2 URL
     end
 ```
 
