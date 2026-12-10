@@ -2,27 +2,43 @@
 
 **Status:** Complete — Phase 5 of 10.
 
-The diagram summarizes the documented cascading compromise in the 3CX supply-chain campaign. Its two-row S-shaped layout reduces page length while preserving the documented sequence. It is a high-level reconstruction, not a complete forensic execution sequence.
+The diagram summarizes the documented cascading compromise in the 3CX supply-chain campaign. This wide, diagonal layout is designed to use the page more efficiently while preserving the sequence. It is a high-level reconstruction, not a complete forensic execution sequence.
 
 ```mermaid
-flowchart TB
-    subgraph TopRow["Initial access and corporate compromise"]
-        direction LR
-        A["Trojanized end-of-life<br/>X_TRADER application"] --> B["3CX employee personal<br/>computer compromised<br/>VEILEDSIGNAL deployed"]
-        B --> C["Corporate credentials<br/>obtained"]
-        C --> D["VPN access to 3CX<br/>corporate environment"]
-        D --> E["Credential harvesting<br/>and lateral movement"]
+flowchart LR
+    subgraph Initial["Initial compromise"]
+        direction TB
+        A["Trojanized end-of-life<br/>X_TRADER application"]
+        B["3CX employee personal<br/>computer compromised<br/>VEILEDSIGNAL deployed"]
+        A --> B
     end
 
-    subgraph BottomRow["Build compromise and downstream exposure"]
-        direction RL
-        F["Windows and macOS<br/>build environments<br/>compromised"] --> G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"]
-        G --> H["Legitimate 3CX desktop<br/>installers trojanized"]
-        H --> I["Compromised installers<br/>distributed through<br/>3CX channels"]
-        I --> J["Downstream customer exposure<br/>SUDDENICON and follow-on<br/>payload activity"]
+    subgraph Access["Corporate access"]
+        direction TB
+        C["Corporate credentials<br/>obtained"]
+        D["VPN access to 3CX<br/>corporate environment"]
+        E["Credential harvesting<br/>and lateral movement"]
+        C --> D --> E
     end
 
+    subgraph Build["Build environment compromise"]
+        direction TB
+        F["Windows and macOS<br/>build environments<br/>compromised"]
+        G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"]
+        F --> G
+    end
+
+    subgraph Distribution["Downstream distribution"]
+        direction TB
+        H["Legitimate 3CX desktop<br/>installers trojanized"]
+        I["Compromised installers<br/>distributed through<br/>3CX channels"]
+        J["Downstream customer exposure<br/>SUDDENICON and follow-on<br/>payload activity"]
+        H --> I --> J
+    end
+
+    B --> C
     E --> F
+    G --> H
 ```
 
 ## Stage Notes
