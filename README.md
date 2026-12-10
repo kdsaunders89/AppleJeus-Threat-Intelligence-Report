@@ -72,7 +72,7 @@ The infographic traces the cascading supply-chain compromise from the trojanized
 
 ### MITRE ATT&CK Technique Relationship Map
 
-This infographic presents three selected behavior references: T1657, T1027, and T1102.001. They are independent technique references, not a chronological sequence. T1657 is group-level context and is not presented as a demonstrated step in the 3CX supply-chain sequence.
+This infographic highlights three MITRE ATT&CK techniques: T1657, T1027, and T1102.001. Each represents a separate behavior, not a step-by-step attack sequence. T1657 provides background on AppleJeus activity and is not identified as part of the 3CX attack.
 
 <img width="1752" height="897" alt="MITRE ATT&CK Technique Map" src="https://github.com/user-attachments/assets/5555aa8e-2ba1-4bca-a877-97955c2fb7cc" />
 
@@ -83,11 +83,10 @@ This infographic presents three selected behavior references: T1657, T1027, and 
 | [T1102.001](https://attack.mitre.org/techniques/T1102/001/) | Web Service: Dead Drop Resolver | Command and Control | A GitHub repository hosted icon files containing a command-and-control URL. |
 
 **Analyst notes**
-
-- The three techniques represent distinct behaviors and are **not necessarily consecutive steps** in one attack chain.
-- Encryption alone does not prove that every encrypted artifact is malicious or evasive. Interpret T1027 in the context of the specific reporting.
-- GitHub is a legitimate service that can be abused as a dead-drop resolver. Its use does not automatically make the activity malicious; analysts need to investigate what is being accessed and why.
-- Technique inclusion does not imply that every behavior occurred in every AppleJeus operation.
+- The three techniques describe different attacker behaviors. They are not necessarily steps in the same attack.
+- Just because a file is encrypted doesn't mean it's malicious. We need to look at the circumstances and how the file was used.
+- GitHub is a legitimate service. However, attackers can misuse it to hide information that helps malware communicate with them. Using GitHub alone doesn't mean an attack is happening. We need to investigate what is being accessed and why.
+- These techniques describe reported AppleJeus activity. This doesn't mean every technique was used in every AppleJeus operation.
 
 **Sources:** [MITRE ATT&CK — AppleJeus (G1049)](https://attack.mitre.org/groups/G1049/), [MITRE ATT&CK — 3CX Supply Chain Campaign (C0057)](https://attack.mitre.org/campaigns/C0057/), [T1657](https://attack.mitre.org/techniques/T1657/), [T1027](https://attack.mitre.org/techniques/T1027/), and [T1102.001](https://attack.mitre.org/techniques/T1102/001/).
 
