@@ -40,8 +40,8 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 | 06 | Indicators of Compromise | Complete | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
 | 07 | Vulnerability & Exposure Assessment | Complete | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
 | 08 | Risk Assessment | Complete | [08-risk-assessment](docs/08-risk-assessment.md) |
-| 09 | Detection & Mitigation | In progress | [09-detection-mitigation](docs/09-detection-mitigation.md) |
-| 10 | Final Threat Report | Pending | [10-final-report](docs/10-final-report.md) |
+| 09 | Detection & Mitigation | Complete | [09-detection-mitigation](docs/09-detection-mitigation.md) |
+| 10 | Final Threat Report | In progress | [10-final-report](docs/10-final-report.md) |
 ## Visual Investigation Maps
 
 The investigation uses illustrated, comic-book-style infographics to make complex technical findings easier to follow. Characters and speech bubbles are storytelling devices; dialogue is illustrative and is not presented as a quotation from a real person. The visuals summarize sourced findings and preserve the distinction between documented activity and analyst interpretation.
@@ -112,4 +112,4 @@ MITRE ATT&CK mappings are used as references for observed behaviors; technique i
 
 ---
 
-**Project status:** Active — Phases 1–8 complete; Phase 9 in progress.
+**Project status:** Active — Phases 1–9 complete; Phase 10 in progress.
