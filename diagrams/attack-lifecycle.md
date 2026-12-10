@@ -14,16 +14,14 @@ sequenceDiagram
     participant D as 3CX Distribution
     participant U as Downstream Customers
 
-    X-->>E: Trojanized end-of-life application installed
-    Note over E: VEILEDSIGNAL associated with initial endpoint compromise
+    X-->>E: Trojanized end-of-life X_TRADER installed; VEILEDSIGNAL associated with initial compromise
     E->>C: Stolen corporate credentials used for VPN access
     C-->>E: Corporate environment access established
     E->>C: Credential harvesting and lateral movement
     C->>B: Build environment compromise
-    Note over B: Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT
-    B->>D: Legitimate desktop installers trojanized
-    D->>U: Compromised installers distributed through 3CX channels
-    Note over U: Downstream exposure; SUDDENICON and follow-on payload activity
+    B-->>B: Windows TAXHAUL and COLDCAT; macOS POOLRAT identified
+    B->>D: Legitimate 3CX desktop installers trojanized
+    D->>U: Compromised installers distributed through 3CX channels; downstream SUDDENICON activity
 ```
 
 ## Stage Notes
