@@ -1,26 +1,23 @@
-# MITRE ATT&CK Technique Map
+# MITRE ATT&CK Technique Sequence Diagram
 
-**Scope:** Selected AppleJeus behaviors documented in Phase 4. This is a technique reference map, not a chronological attack chain.
+**Scope:** Selected AppleJeus behaviors documented in Phase 4. This visualization uses parallel branches to organize independent technique references; it does **not** represent a chronological attack chain or assert that all three behaviors occurred in the 3CX campaign.
 
 ```mermaid
-flowchart LR
-    subgraph Impact["Impact"]
-        T1657["T1657<br/>Financial Theft"]
-        B1["Cryptocurrency-related<br/>financial theft activity"]
-        T1657 --> B1
+sequenceDiagram
+    participant R as Threat Intelligence Reporting
+    participant T1657 as T1657 - Financial Theft
+    participant T1027 as T1027 - Obfuscated Files
+    participant T1102 as T1102.001 - Dead Drop Resolver
+
+    par Group-level financial activity
+        R-->>T1657: AppleJeus activity involving cryptocurrency-related financial theft
+    and Payload obfuscation context
+        R-->>T1027: Encrypted or obfuscated payload information reported
+    and Command-and-control reference
+        R-->>T1102: GitHub-hosted icon files contained a C2 URL
     end
 
-    subgraph DefenseEvasion["Defense Evasion"]
-        T1027["T1027<br/>Obfuscated Files or Information"]
-        B2["Encrypted or obfuscated<br/>payload information"]
-        T1027 --> B2
-    end
-
-    subgraph CommandControl["Command and Control"]
-        T1102001["T1102.001<br/>Web Service: Dead Drop Resolver"]
-        B3["GitHub-hosted icon files<br/>containing a C2 URL"]
-        T1102001 --> B3
-    end
+    Note over T1657,T1102: Independent behavior references, not sequential campaign stages
 ```
 
 ## Technique reference
