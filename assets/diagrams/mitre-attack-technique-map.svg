@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">AppleJeus MITRE ATT&amp;CK Technique Map</title><desc id="desc">Comic-style illustration of three distinct AppleJeus technique references: financial theft, obfuscated files, and a web service dead drop resolver. They are not a chronological sequence.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#082c59"/><stop offset="1" stop-color="#071a38"/></linearGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#e0f6ff"/><stop offset="1" stop-color="#94d3f3"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#e4ffd4"/><stop offset="1" stop-color="#9fe07d"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#f3c85c"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#a879ff"/><stop offset="1" stop-color="#6034c8"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#020b1b" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1600" height="900" rx="28" fill="url(#bg)"/>
+<g opacity=".14" stroke="#42c7ff" fill="none"><path d="M0 170H1600M0 730H1600M90 0V900M1510 0V900" stroke-width="2"/></g>
+<rect x="280" y="30" width="1040" height="82" rx="20" fill="#173d6b" stroke="#65cfff" stroke-width="3" filter="url(#shadow)"/>
+<text x="800" y="85" font-family="Arial" font-size="45" font-weight="800" text-anchor="middle" fill="white">APPLEJEUS | MITRE ATT&amp;CK TECHNIQUES</text>
+<text x="800" y="145" font-family="Arial" font-size="24" text-anchor="middle" fill="#d8efff">Three documented behavior references — related to the actor, not one attack sequence</text>
+<!-- central analyst -->
+<g transform="translate(55 275)" filter="url(#shadow)">
+ <circle cx="95" cy="72" r="42" fill="#d69b71"/><path d="M54 67Q58 12 105 27Q132 37 136 65Q103 49 54 67" fill="#26334a"/>
+ <path d="M30 175Q35 115 95 115Q155 115 160 175Z" fill="#276fa7" stroke="#a6e7ff" stroke-width="3"/>
+ <rect x="20" y="175" width="150" height="65" rx="9" fill="#102744" stroke="#6ed5ff" stroke-width="3"/>
+ <text x="95" y="214" font-family="Arial" font-size="18" text-anchor="middle" fill="#e7f8ff">INTEL REVIEW</text>
+</g>
+<path d="M190 330H245M245 330V235H310M245 330H310M245 330V650H310" fill="none" stroke="#ffbf4a" stroke-width="6" stroke-linecap="round"/>
+<!-- panels -->
+<g filter="url(#shadow)" font-family="Arial" text-anchor="middle">
+ <rect x="320" y="190" width="350" height="470" rx="26" fill="url(#card)" stroke="#e8faff" stroke-width="4"/>
+ <rect x="705" y="190" width="350" height="470" rx="26" fill="url(#gold)" stroke="#fff6d8" stroke-width="4"/>
+ <rect x="1090" y="190" width="350" height="470" rx="26" fill="url(#green)" stroke="#f0ffe7" stroke-width="4"/>
+ <text x="495" y="238" font-size="28" font-weight="900" fill="#102944">T1657</text><text x="495" y="275" font-size="24" font-weight="800" fill="#102944">FINANCIAL THEFT</text><text x="495" y="309" font-size="19" fill="#21405d">Impact</text>
+ <text x="880" y="238" font-size="28" font-weight="900" fill="#4b3810">T1027</text><text x="880" y="275" font-size="23" font-weight="800" fill="#4b3810">OBFUSCATED FILES</text><text x="880" y="309" font-size="19" fill="#594619">Defense Evasion</text>
+ <text x="1265" y="238" font-size="28" font-weight="900" fill="#173c24">T1102.001</text><text x="1265" y="275" font-size="22" font-weight="800" fill="#173c24">DEAD DROP RESOLVER</text><text x="1265" y="309" font-size="19" fill="#245331">Command and Control</text>
+</g>
+<!-- financial illustration -->
+<g transform="translate(385 350)">
+ <rect x="0" y="55" width="220" height="135" rx="14" fill="#163d68" stroke="#fff" stroke-width="4"/>
+ <rect x="15" y="70" width="190" height="104" rx="8" fill="#0b1c35"/>
+ <circle cx="110" cy="122" r="37" fill="#ffcf55"/><text x="110" y="137" font-family="Arial" font-size="43" font-weight="900" text-anchor="middle" fill="#63460a">₿</text>
+ <path d="M35 32L75 4L112 31L153 0L195 28" fill="none" stroke="#e84e5b" stroke-width="7" stroke-linecap="round"/>
+ <path d="M180 12L197 28L175 34" fill="none" stroke="#e84e5b" stroke-width="7"/>
+</g>
+<g transform="translate(445 560)"><rect width="100" height="40" rx="12" fill="#fff" stroke="#5b9cc1" stroke-width="2"/><text x="50" y="27" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" fill="#173c5b">Impact</text></g>
+<!-- obfuscation illustration -->
+<g transform="translate(765 365)">
+ <rect x="0" y="0" width="230" height="165" rx="12" fill="#17314e" stroke="#fff" stroke-width="4"/>
+ <path d="M18 28H210M18 55H190M18 82H204M18 109H165M18 136H198" stroke="#79d4ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 10"/>
+ <rect x="75" y="45" width="82" height="82" rx="12" fill="#f5ce69" stroke="#7b5a1c" stroke-width="4"/>
+ <path d="M116 62L134 82L116 101L98 82Z" fill="#fff1c6"/>
+ <path d="M116 105V130" stroke="#7b5a1c" stroke-width="6"/>
+</g>
+<g transform="translate(820 560)"><rect width="120" height="40" rx="12" fill="#fff" stroke="#c69b3b" stroke-width="2"/><text x="60" y="27" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" fill="#604916">Evasion</text></g>
+<!-- dead drop illustration -->
+<g transform="translate(1145 360)">
+ <rect x="0" y="0" width="240" height="160" rx="15" fill="#173d68" stroke="#fff" stroke-width="4"/>
+ <rect x="18" y="18" width="204" height="124" rx="8" fill="#eaf7ff"/>
+ <circle cx="75" cy="75" r="27" fill="#6a43c5"/><path d="M64 75H86M75 64V86" stroke="#fff" stroke-width="5"/>
+ <path d="M118 55H195M118 78H195M118 101H178" stroke="#4d7d9e" stroke-width="8" stroke-linecap="round"/>
+ <path d="M110 145L130 172L150 145" fill="none" stroke="#ffbf4a" stroke-width="7"/>
+</g>
+<g transform="translate(1200 560)"><rect width="130" height="40" rx="12" fill="#fff" stroke="#6da65c" stroke-width="2"/><text x="65" y="27" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" fill="#245331">C2</text></g>
+<!-- speech bubbles -->
+<g font-family="Arial" font-weight="700" text-anchor="middle">
+ <path d="M28 180Q20 150 55 145H235Q270 145 260 180L246 215H85L65 238L70 215H55Q28 215 28 180Z" fill="#fff" stroke="#18375b" stroke-width="3"/>
+ <text x="145" y="177" font-size="17" fill="#142b46">“What behavior does</text><text x="145" y="200" font-size="17" fill="#142b46">the reporting describe?”</text>
+ <path d="M680 710Q675 680 710 680H1370Q1405 680 1395 715L1380 760H960L940 785L945 760H710Q680 760 680 710Z" fill="#fff" stroke="#18375b" stroke-width="3"/>
+ <text x="1038" y="718" font-size="20" fill="#142b46">Analyst reminder: a technique mapping is a behavior reference,</text><text x="1038" y="744" font-size="20" fill="#142b46">not proof that every behavior occurred in one campaign.</text>
+</g>
+<rect x="55" y="800" width="1490" height="65" rx="18" fill="#e8f5ff" stroke="#8ed7ff" stroke-width="3"/>
+<text x="800" y="840" font-family="Arial" font-size="22" font-weight="700" text-anchor="middle" fill="#102944">The three techniques are independent references. T1657 is group-level context; T1027 and T1102.001 are supported by specific technical reporting.</text>
+</svg>
