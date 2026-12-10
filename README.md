@@ -62,68 +62,50 @@ These Mermaid diagrams are embedded directly in the project overview so readers 
 
 ### 3CX Attack Lifecycle
 
-The wide, diagonal layout follows the documented progression from the trojanized X_TRADER application through corporate access and build-environment compromise to downstream customer exposure.
+The sequence diagram follows the documented progression from the trojanized X_TRADER application through corporate access and build-environment compromise to downstream customer exposure.
 
 ```mermaid
-flowchart LR
-    subgraph Initial["Initial compromise"]
-        direction TB
-        A["Trojanized end-of-life<br/>X_TRADER application"]
-        B["3CX employee personal<br/>computer compromised<br/>VEILEDSIGNAL deployed"]
-        A --> B
-    end
+sequenceDiagram
+    autonumber
+    participant X as X_TRADER Software
+    participant E as 3CX Employee Endpoint
+    participant C as 3CX Corporate Environment
+    participant B as Build Environments
+    participant D as 3CX Distribution
+    participant U as Downstream Customers
 
-    subgraph Access["Corporate access"]
-        direction TB
-        C["Corporate credentials<br/>obtained"]
-        D["VPN access to 3CX<br/>corporate environment"]
-        E["Credential harvesting<br/>and lateral movement"]
-        C --> D --> E
-    end
-
-    subgraph Build["Build environment compromise"]
-        direction TB
-        F["Windows and macOS<br/>build environments<br/>compromised"]
-        G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"]
-        F --> G
-    end
-
-    subgraph Distribution["Downstream distribution"]
-        direction TB
-        H["Legitimate 3CX desktop<br/>installers trojanized"]
-        I["Compromised installers<br/>distributed through<br/>3CX channels"]
-        J["Downstream customer exposure<br/>SUDDENICON and follow-on<br/>payload activity"]
-        H --> I --> J
-    end
-
-    B --> C
-    E --> F
-    G --> H
+    X-->>E: Trojanized end-of-life application installed
+    Note over E: VEILEDSIGNAL associated with initial endpoint compromise
+    E->>C: Stolen corporate credentials used for VPN access
+    C-->>E: Corporate environment access established
+    E->>C: Credential harvesting and lateral movement
+    C->>B: Build environment compromise
+    Note over B: Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT
+    B->>D: Legitimate desktop installers trojanized
+    D->>U: Compromised installers distributed through 3CX channels
+    Note over U: Downstream exposure; SUDDENICON and follow-on payload activity
 ```
 
-### MITRE ATT&CK Technique Map
+### MITRE ATT&CK Technique Sequence
 
-This is a technique reference map, not a chronological attack chain. The selected behaviors are grouped by tactic and are not presented as consecutive steps in one operation.
+The parallel branches organize three independent technique references. They are not a chronological attack chain, and the map does not imply all three behaviors occurred in the 3CX campaign.
 
 ```mermaid
-flowchart LR
-    subgraph Impact["Impact"]
-        T1657["T1657<br/>Financial Theft"]
-        B1["Cryptocurrency-related<br/>financial theft activity"]
-        T1657 --> B1
+sequenceDiagram
+    participant R as Threat Intelligence Reporting
+    participant T1657 as T1657 - Financial Theft
+    participant T1027 as T1027 - Obfuscated Files
+    participant T1102 as T1102.001 - Dead Drop Resolver
+
+    par Group-level financial activity
+        R-->>T1657: AppleJeus activity involving cryptocurrency-related financial theft
+    and Payload obfuscation context
+        R-->>T1027: Encrypted or obfuscated payload information reported
+    and Command-and-control reference
+        R-->>T1102: GitHub-hosted icon files contained a C2 URL
     end
 
-    subgraph DefenseEvasion["Defense Evasion"]
-        T1027["T1027<br/>Obfuscated Files or Information"]
-        B2["Encrypted or obfuscated<br/>payload information"]
-        T1027 --> B2
-    end
-
-    subgraph CommandControl["Command and Control"]
-        T1102001["T1102.001<br/>Web Service: Dead Drop Resolver"]
-        B3["GitHub-hosted icon files<br/>containing a C2 URL"]
-        T1102001 --> B3
-    end
+    Note over T1657,T1102: Independent behavior references, not sequential campaign stages
 ```
 
 **Mapping caveats:** T1657 is a group-level behavior in this selected mapping, not a demonstrated step in the 3CX supply-chain sequence. Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver.
