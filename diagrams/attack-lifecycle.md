@@ -2,26 +2,28 @@
 
 **Status:** Complete — Phase 5 of 10.
 
-This sequence diagram shows the documented progression of the cascading 3CX supply-chain compromise. Messages represent reported stages of the campaign; the diagram is a high-level reconstruction, not a complete forensic execution sequence.
+This sequence diagram summarizes the reported progression of the cascading 3CX supply-chain compromise. It is a high-level reconstruction, not a complete forensic execution sequence.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant X as X_TRADER Software
-    participant E as 3CX Employee Endpoint
-    participant C as 3CX Corporate Environment
-    participant B as Build Environments
+    participant X as X_TRADER
+    participant E as Employee Endpoint
+    participant C as 3CX Corporate Network
+    participant B as Build Servers
     participant D as 3CX Distribution
-    participant U as Downstream Customers
+    participant U as Customers
 
-    X-->>E: Trojanized end-of-life X_TRADER installed; VEILEDSIGNAL associated with initial compromise
-    E->>C: Stolen corporate credentials used for VPN access
-    C-->>E: Corporate environment access established
-    E->>C: Credential harvesting and lateral movement
-    C->>B: Build environment compromise
-    B-->>B: Windows TAXHAUL and COLDCAT; macOS POOLRAT identified
-    B->>D: Legitimate 3CX desktop installers trojanized
-    D->>U: Compromised installers distributed through 3CX channels; downstream SUDDENICON activity
+    X-->>E: Trojanized X_TRADER installed
+    E->>C: Stolen credentials used for VPN access
+    C-->>E: Corporate access established
+    E->>C: Credential theft and lateral movement
+    C->>B: Build environment compromised
+    B-->>B: TAXHAUL and COLDCAT on Windows
+    B-->>B: POOLRAT on macOS
+    B->>D: 3CX installers trojanized
+    D->>U: Compromised installers distributed
+    U-->>U: SUDDENICON and follow-on payload activity
 ```
 
 ## Stage Notes
