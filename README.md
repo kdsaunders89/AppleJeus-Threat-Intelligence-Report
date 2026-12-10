@@ -3,11 +3,21 @@
 
 ## Project Overview
 
-This project documents an open-source threat intelligence investigation into **AppleJeus (MITRE G1049)**, a North Korean-associated threat group. The investigation focuses on cryptocurrency-related operations, financial theft, and the group's documented cyber activity, including the 3CX supply-chain campaign (C0057).
+## Overview
+
+Have you ever been squeezed for information? Well, let me tell you a story about how that very thing happened on a much larger scale.
+
+It started with a group known as **AppleJeus (MITRE G1049)**, a North Korean-associated threat group whose documented activities involved cryptocurrency operations, financial theft, and cyber operations. But this wasn't simply a story about stealing information. It was also about exploiting trust, targeting financial opportunities, and using cyberattacks to accomplish larger objectives.
+
+One incident that brings this story into focus is the **3CX supply-chain campaign (C0057)**. Imagine trusting a piece of software, only to discover that the very software you rely on has become part of a cyberattack.
+
+So, how did it happen? What techniques were used? And more importantly, what can organizations learn from it?
+
+Using the **MITRE ATT&CK Enterprise framework**, this investigation follows the publicly documented activity, maps the adversary's tactics and techniques, examines the attack lifecycle, and turns those findings into organizational risks and defensive recommendations.
+
+The story unfolds across **ten phases of investigation**. Each phase builds on the previous one, documenting the evidence and connecting the pieces to reveal a clearer picture of the threat, how it operated, and what organizations can do to defend themselves.
 
 Using the **MITRE ATT&CK Enterprise framework**, this project organizes publicly documented adversary behavior into tactics and techniques, reviews a documented attack lifecycle, and translates technical observations into organizational risk and defensive recommendations.
-
-The project is structured as a ten-phase investigation. Each phase produces a supporting document and is added to this repository as research is completed.
 
 ## Project Objectives
 
