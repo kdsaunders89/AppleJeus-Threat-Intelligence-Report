@@ -1,6 +1,6 @@
 # MITRE ATT&CK Technique Sequence Diagram
 
-**Scope:** Selected AppleJeus behaviors documented in Phase 4. This visualization uses parallel branches to organize independent technique references; it does **not** represent a chronological attack chain or assert that all three behaviors occurred in the 3CX campaign.
+**Scope:** Selected AppleJeus behaviors documented in Phase 4. The parallel interactions organize independent technique references; they do **not** represent a chronological attack chain or assert that all three behaviors occurred in the 3CX campaign.
 
 ```mermaid
 sequenceDiagram
@@ -16,8 +16,6 @@ sequenceDiagram
     and Command-and-control reference
         R-->>T1102: GitHub-hosted icon files contained a C2 URL
     end
-
-    Note over T1657,T1102: Independent behavior references, not sequential campaign stages
 ```
 
 ## Technique reference
