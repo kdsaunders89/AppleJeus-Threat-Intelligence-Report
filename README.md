@@ -52,9 +52,6 @@ Using the **MITRE ATT&CK Enterprise framework**, this project organizes publicly
 | 08 | Risk Assessment | Complete | [08-risk-assessment](docs/08-risk-assessment.md) |
 | 09 | Detection & Mitigation | Complete | [09-detection-mitigation](docs/09-detection-mitigation.md) |
 | 10 | Final Threat Report | Complete | [10-final-report](docs/10-final-report.md) |
-## Visual Investigation Maps
-
-The investigation uses illustrated, comic-book-style infographics to make complex technical findings easier to follow. Characters and speech bubbles are storytelling devices; dialogue is illustrative and is not presented as a quotation from a real person. The visuals summarize sourced findings and preserve the distinction between documented activity and analyst interpretation.
 
 ### 3CX Attack Lifecycle
 
