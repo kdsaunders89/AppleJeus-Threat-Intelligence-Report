@@ -56,6 +56,13 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 | 09 | Detection & Mitigation | Pending | [09-detection-mitigation](docs/09-detection-mitigation.md) |
 | 10 | Final Threat Report | Pending | [10-final-report](docs/10-final-report.md) |
 
+## Visual Investigation Maps
+
+The diagrams below provide quick visual summaries of key findings. Each is maintained as editable Mermaid source in GitHub.
+
+- **[3CX Attack Lifecycle](diagrams/attack-lifecycle.md)** — traces the documented progression from the trojanized X_TRADER application to downstream 3CX customer exposure.
+- **[MITRE ATT&CK Technique Map](diagrams/attack-technique-map.md)** — groups the selected AppleJeus techniques by tactic and explains their documented context. These behaviors are not presented as one chronological chain.
+
 ## Repository Guide
 
 - **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
