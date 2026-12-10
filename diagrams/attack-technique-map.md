@@ -1,21 +1,31 @@
-# MITRE ATT&CK Technique Sequence Diagram
+# MITRE ATT&CK Technique Relationship Map
 
-**Scope:** Selected AppleJeus behaviors documented in Phase 4. The parallel interactions organize independent technique references; they do **not** represent a chronological attack chain or assert that all three behaviors occurred in the 3CX campaign.
+**Scope:** Selected AppleJeus behaviors documented in Phase 4. The diagram organizes independent technique references in a compact, turning layout. Dotted connectors indicate association with the selected AppleJeus behavior set, not a chronological sequence or proof that all three behaviors occurred in the 3CX campaign.
 
 ```mermaid
-sequenceDiagram
-    participant R as Threat Intelligence Reporting
-    participant A as T1657 Financial Theft
-    participant B as T1027 Obfuscation
-    participant C as T1102.001 Dead Drop Resolver
-
-    par Group level financial activity
-        R-->>A: AppleJeus cryptocurrency related theft
-    and Payload obfuscation context
-        R-->>B: Encrypted or obfuscated payloads reported
-    and Command and control reference
-        R-->>C: GitHub icon files contained a C2 URL
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        S(["APPLEJEUS<br/>BEHAVIOR REFERENCES"]) --> A["T1657<br/>Financial Theft<br/><br/>Impact"]
     end
+
+    subgraph R2[" "]
+        direction RL
+        B["T1027<br/>Obfuscated Files<br/>or Information<br/><br/>Defense Evasion"]
+    end
+
+    subgraph R3[" "]
+        direction LR
+        C["T1102.001<br/>Web Service:<br/>Dead Drop Resolver<br/><br/>Command and Control"]
+    end
+
+    S -.-> B
+    S -.-> C
+
+    style S fill:#8054e8,color:#fff,stroke:#8054e8
+    style A fill:#b9e2f5,color:#222,stroke:#8bbfdc
+    style B fill:#f5d77e,color:#222,stroke:#e5bd55
+    style C fill:#a9df9b,color:#222,stroke:#8acb7b
 ```
 
 ## Technique reference
