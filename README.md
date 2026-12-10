@@ -38,11 +38,10 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 | 04 | MITRE ATT&CK Mapping | Complete — initial mapping | [04-mitre-attack-mapping](docs/04-mitre-attack-mapping.md) |
 | 05 | Attack Lifecycle Analysis | Complete | [05-attack-lifecycle](docs/05-attack-lifecycle.md) |
 | 06 | Indicators of Compromise | Complete | [06-indicators-of-compromise](docs/06-indicators-of-compromise.md) |
-| 07 | Vulnerability & Exposure Assessment | In progress | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
-| 08 | Risk Assessment | Pending | [08-risk-assessment](docs/08-risk-assessment.md) |
+| 07 | Vulnerability & Exposure Assessment | Complete | [07-vulnerability-exposure-assessment](docs/07-vulnerability-exposure-assessment.md) |
+| 08 | Risk Assessment | In progress | [08-risk-assessment](docs/08-risk-assessment.md) |
 | 09 | Detection & Mitigation | Pending | [09-detection-mitigation](docs/09-detection-mitigation.md) |
 | 10 | Final Threat Report | Pending | [10-final-report](docs/10-final-report.md) |
-
 ## Visual Investigation Maps
 
 The investigation uses illustrated, comic-book-style infographics to make complex technical findings easier to follow. Characters and speech bubbles are storytelling devices; dialogue is illustrative and is not presented as a quotation from a real person. The visuals summarize sourced findings and preserve the distinction between documented activity and analyst interpretation.
@@ -98,7 +97,6 @@ This infographic presents three selected behavior references: T1657, T1027, and 
 
 - **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
 - **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
-- **[assets/diagrams/](assets/diagrams/)** — illustrated SVG infographics used on this project overview.
 - **[references/](references/)** — source register and supporting intelligence references.
 
 ## Research Standards & Disclaimer
@@ -114,4 +112,4 @@ MITRE ATT&CK mappings are used as references for observed behaviors; technique i
 
 ---
 
-**Project status:** Active — Phases 1–6 documented; Phase 7 in progress.
+**Project status:** Active — Phases 1–7 complete; Phase 8 in progress.
