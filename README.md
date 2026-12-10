@@ -58,16 +58,65 @@ The project is structured as a ten-phase investigation. Each phase produces a su
 
 ## Visual Investigation Maps
 
-The diagrams below provide quick visual summaries of key findings. Each is maintained as editable Mermaid source in GitHub.
+These Mermaid diagrams are embedded directly in the project overview so readers can review the key findings without navigating to separate diagram pages. The editable diagram source files remain in the repository's `diagrams/` directory.
 
-- **[3CX Attack Lifecycle](diagrams/attack-lifecycle.md)** — traces the documented progression from the trojanized X_TRADER application to downstream 3CX customer exposure.
-- **[MITRE ATT&CK Technique Map](diagrams/attack-technique-map.md)** — groups the selected AppleJeus techniques by tactic and explains their documented context. These behaviors are not presented as one chronological chain.
+### 3CX Attack Lifecycle
+
+The S-shaped layout follows the documented progression from the trojanized X_TRADER application through corporate access and build-environment compromise to downstream customer exposure.
+
+```mermaid
+flowchart TB
+    subgraph TopRow["Initial access and corporate compromise"]
+        direction LR
+        A["Trojanized end-of-life<br/>X_TRADER application"] --> B["3CX employee personal<br/>computer compromised<br/>VEILEDSIGNAL deployed"]
+        B --> C["Corporate credentials<br/>obtained"]
+        C --> D["VPN access to 3CX<br/>corporate environment"]
+        D --> E["Credential harvesting<br/>and lateral movement"]
+    end
+
+    subgraph BottomRow["Build compromise and downstream exposure"]
+        direction RL
+        F["Windows and macOS<br/>build environments<br/>compromised"] --> G["Windows: TAXHAUL and COLDCAT<br/>macOS: POOLRAT"]
+        G --> H["Legitimate 3CX desktop<br/>installers trojanized"]
+        H --> I["Compromised installers<br/>distributed through<br/>3CX channels"]
+        I --> J["Downstream customer exposure<br/>SUDDENICON and follow-on<br/>payload activity"]
+    end
+
+    E --> F
+```
+
+### MITRE ATT&CK Technique Map
+
+This is a technique reference map, not a chronological attack chain. The selected behaviors are grouped by tactic and are not presented as consecutive steps in one operation.
+
+```mermaid
+flowchart LR
+    subgraph Impact["Impact"]
+        T1657["T1657<br/>Financial Theft"]
+        B1["Cryptocurrency-related<br/>financial theft activity"]
+        T1657 --> B1
+    end
+
+    subgraph DefenseEvasion["Defense Evasion"]
+        T1027["T1027<br/>Obfuscated Files or Information"]
+        B2["Encrypted or obfuscated<br/>payload information"]
+        T1027 --> B2
+    end
+
+    subgraph CommandControl["Command and Control"]
+        T1102001["T1102.001<br/>Web Service: Dead Drop Resolver"]
+        B3["GitHub-hosted icon files<br/>containing a C2 URL"]
+        T1102001 --> B3
+    end
+```
+
+**Mapping caveats:** T1657 is a group-level behavior in this selected mapping, not a demonstrated step in the 3CX supply-chain sequence. Encryption alone does not prove every encrypted artifact is malicious or evasive. GitHub is a legitimate service that can be abused as a dead-drop resolver.
 
 ## Repository Guide
 
 - **[docs/](docs/)** — phase-by-phase investigation notes and analysis.
 - **[mappings/](mappings/)** — consolidated ATT&CK and risk/control mappings.
-- **[diagrams/](diagrams/)** — attack lifecycle and relationship diagrams.
+- **[diagrams/](diagrams/)** — editable Mermaid source for the visual investigation maps.
 - **[references/](references/)** — source register and supporting intelligence references.
 
 ## Key Intelligence References
