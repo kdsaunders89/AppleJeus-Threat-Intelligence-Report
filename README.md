@@ -62,26 +62,28 @@ These Mermaid diagrams are embedded directly in the project overview so readers 
 
 ### 3CX Attack Lifecycle
 
-The sequence diagram follows the documented progression from the trojanized X_TRADER application through corporate access and build-environment compromise to downstream customer exposure.
+The sequence diagram summarizes the reported progression of the cascading 3CX supply-chain compromise.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant X as X_TRADER Software
-    participant E as 3CX Employee Endpoint
-    participant C as 3CX Corporate Environment
-    participant B as Build Environments
+    participant X as X_TRADER
+    participant E as Employee Endpoint
+    participant C as 3CX Corporate Network
+    participant B as Build Servers
     participant D as 3CX Distribution
-    participant U as Downstream Customers
+    participant U as Customers
 
-    X-->>E: Trojanized end-of-life X_TRADER installed; VEILEDSIGNAL associated with initial compromise
-    E->>C: Stolen corporate credentials used for VPN access
-    C-->>E: Corporate environment access established
-    E->>C: Credential harvesting and lateral movement
-    C->>B: Build environment compromise
-    B-->>B: Windows TAXHAUL and COLDCAT; macOS POOLRAT identified
-    B->>D: Legitimate 3CX desktop installers trojanized
-    D->>U: Compromised installers distributed through 3CX channels; downstream SUDDENICON activity
+    X-->>E: Trojanized X_TRADER installed
+    E->>C: Stolen credentials used for VPN access
+    C-->>E: Corporate access established
+    E->>C: Credential theft and lateral movement
+    C->>B: Build environment compromised
+    B-->>B: TAXHAUL and COLDCAT on Windows
+    B-->>B: POOLRAT on macOS
+    B->>D: 3CX installers trojanized
+    D->>U: Compromised installers distributed
+    U-->>U: SUDDENICON and follow-on payload activity
 ```
 
 ### MITRE ATT&CK Technique Sequence
@@ -91,16 +93,16 @@ The parallel interactions organize three independent technique references. They 
 ```mermaid
 sequenceDiagram
     participant R as Threat Intelligence Reporting
-    participant T1657 as T1657 - Financial Theft
-    participant T1027 as T1027 - Obfuscated Files
-    participant T1102 as T1102.001 - Dead Drop Resolver
+    participant A as T1657 Financial Theft
+    participant B as T1027 Obfuscation
+    participant C as T1102.001 Dead Drop Resolver
 
-    par Group-level financial activity
-        R-->>T1657: AppleJeus activity involving cryptocurrency-related financial theft
+    par Group level financial activity
+        R-->>A: AppleJeus cryptocurrency related theft
     and Payload obfuscation context
-        R-->>T1027: Encrypted or obfuscated payload information reported
-    and Command-and-control reference
-        R-->>T1102: GitHub-hosted icon files contained a C2 URL
+        R-->>B: Encrypted or obfuscated payloads reported
+    and Command and control reference
+        R-->>C: GitHub icon files contained a C2 URL
     end
 ```
 
